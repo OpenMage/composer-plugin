@@ -19,6 +19,7 @@ namespace OpenMage\ComposerPlugin\Test\Copy\Plugins;
 
 use OpenMage\ComposerPlugin\Copy\Plugins\TinyMceLanguages as Subject;
 use OutOfBoundsException;
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 
 final class TinyMceLanguagesTest extends TestCase
@@ -30,17 +31,11 @@ final class TinyMceLanguagesTest extends TestCase
         $this->subject = new Subject(null);
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\TinyMceLanguages::getComposerName()
-     */
     public function testGetComposerName(): void
     {
         self::assertSame('mklkj/tinymce-i18n', $this->subject->getComposerName());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\TinyMceLanguages::getComposerSource()
-     */
     public function testGetComposerSource(): void
     {
         try {
@@ -50,17 +45,11 @@ final class TinyMceLanguagesTest extends TestCase
         }
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\TinyMceLanguages::getComposerFiles()
-     */
     public function testGetComposerFiles(): void
     {
         self::assertSame(['*.css', '*.js'], $this->subject->getComposerFiles());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\TinyMceLanguages::getCopyTarget()
-     */
     public function testGetCopyTarget(): void
     {
         self::assertSame('js/lib/tinymce/langs', $this->subject->getCopyTarget());

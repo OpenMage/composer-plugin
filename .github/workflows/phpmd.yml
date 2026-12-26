@@ -22,8 +22,23 @@ jobs:
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
           restore-keys: ${{ runner.os }}-composer-
 
+      - name: Restore result cache
+        uses: actions/cache/restore@v5
+        with:
+          path: .cache/.phpmd.cache.php
+          key: phpmd-result-cache-${{ github.run_id }}
+          restore-keys: |
+            phpmd-result-cache-
+
       - name: Install dependencies
         run: composer install --prefer-dist --no-progress --ignore-platform-req=ext-*
 
       - name: PHPMD
-        run: php vendor/bin/phpmd src/ github .phpmd.dist.xml --baseline-file .phpmd.dist.baseline.xml
+        run: php vendor/bin/phpmd src/ github .phpmd.dist.xml --baseline-file .phpmd.dist.baseline.xml --cache --cache-file .cache/.phpmd.cache.php
+
+      - name: Save result cache
+        uses: actions/cache/save@v5
+        if: always()
+        with:
+          path: .cache/.phpmd.cache.php
+          key: phpmd-result-cache-${{ github.run_id }}

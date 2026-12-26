@@ -15,6 +15,7 @@ use OpenMage\ComposerPlugin\Copy;
 
 /**
  * Class JQuery
+ * @see \OpenMage\ComposerPlugin\Test\Copy\Plugins\JQueryTest
  */
 class JQuery extends Copy\AbstractCopyPlugin implements Copy\CopyFromComposerInterface
 {

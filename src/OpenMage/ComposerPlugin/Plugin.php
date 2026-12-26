@@ -24,6 +24,7 @@ use Symfony\Component\Finder\Finder;
 
 /**
  * Class Plugin
+ * @see \OpenMage\ComposerPlugin\Test\PluginTest
  */
 class Plugin implements PluginInterface, EventSubscriberInterface
 {
