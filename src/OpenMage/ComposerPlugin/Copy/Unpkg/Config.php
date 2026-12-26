@@ -15,6 +15,7 @@ use OpenMage\ComposerPlugin\Copy;
 
 /**
  * Class Config
+ * @see \OpenMage\ComposerPlugin\Test\Copy\Unpkg\ConfigTest
  */
 class Config implements Copy\CopyFromUnpkgInterface
 {

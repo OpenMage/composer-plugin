@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace OpenMage\ComposerPlugin\Test\Copy\Plugins;
 
 use OpenMage\ComposerPlugin\Copy\Plugins\TinyMce as Subject;
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 
 final class TinyMceTest extends TestCase
@@ -29,33 +30,21 @@ final class TinyMceTest extends TestCase
         $this->subject = new Subject(null);
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\TinyMce::getComposerName()
-     */
     public function testGetComposerName(): void
     {
         self::assertSame('tinymce/tinymce', $this->subject->getComposerName());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\TinyMce::getComposerSource()
-     */
     public function testGetComposerSource(): void
     {
         self::assertSame('', $this->subject->getComposerSource());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\TinyMce::getComposerFiles()
-     */
     public function testGetComposerFiles(): void
     {
         self::assertSame(['*.css', '*.js'], $this->subject->getComposerFiles());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\TinyMce::getCopyTarget()
-     */
     public function testGetCopyTarget(): void
     {
         self::assertSame('js/lib/tinymce', $this->subject->getCopyTarget());

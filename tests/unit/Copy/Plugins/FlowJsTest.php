@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace OpenMage\ComposerPlugin\Test\Copy\Plugins;
 
 use OpenMage\ComposerPlugin\Copy\Plugins\FlowJs as Subject;
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 
 final class FlowJsTest extends TestCase
@@ -29,33 +30,21 @@ final class FlowJsTest extends TestCase
         $this->subject = new Subject(null);
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\FlowJs::getComposerName()
-     */
     public function testGetComposerName(): void
     {
         self::assertSame('flowjs/flowjs', $this->subject->getComposerName());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\FlowJs::getComposerSource()
-     */
     public function testGetComposerSource(): void
     {
         self::assertSame('dist', $this->subject->getComposerSource());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\FlowJs::getComposerFiles()
-     */
     public function testGetComposerFiles(): void
     {
         self::assertSame(['*.js'], $this->subject->getComposerFiles());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\FlowJs::getCopyTarget()
-     */
     public function testGetCopyTarget(): void
     {
         self::assertSame('js/lib/uploader', $this->subject->getCopyTarget());

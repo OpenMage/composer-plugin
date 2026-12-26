@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace OpenMage\ComposerPlugin\Test\Copy\Plugins;
 
 use OpenMage\ComposerPlugin\Copy\Plugins\JQuery as Subject;
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 
 final class JQueryTest extends TestCase
@@ -29,33 +30,21 @@ final class JQueryTest extends TestCase
         $this->subject = new Subject(null);
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\JQuery::getComposerName()
-     */
     public function testGetComposerName(): void
     {
         self::assertSame('components/jquery', $this->subject->getComposerName());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\JQuery::getComposerSource()
-     */
     public function testGetComposerSource(): void
     {
         self::assertSame('', $this->subject->getComposerSource());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\JQuery::getComposerFiles()
-     */
     public function testGetComposerFiles(): void
     {
         self::assertSame(['*.js', '*.map'], $this->subject->getComposerFiles());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\JQuery::getCopyTarget()
-     */
     public function testGetCopyTarget(): void
     {
         self::assertSame('js/lib/jquery', $this->subject->getCopyTarget());
