@@ -2,11 +2,11 @@ includes:
     - phar://phpstan.phar/conf/bleedingEdge.neon
 parameters:
     phpVersion:
-        min: 80100
+        min: 80200
         max: 80599
     fileExtensions:
       - php
     paths:
         - src
-    tmpDir: .phpstan.cache
+    tmpDir: .cache/.phpstan.cache
     level: 9

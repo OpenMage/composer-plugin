@@ -2,6 +2,7 @@
 
 $config = new PhpCsFixer\Config();
 return $config
+    ->setCacheFile('.cache/.php-cs-fixer.cache')
     ->setRiskyAllowed(true)
     ->setRules([
         '@PER-CS2.0' => true,

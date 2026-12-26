@@ -17,6 +17,7 @@ use Symfony\Component\Filesystem\Exception\IOException;
 
 /**
  * Class TinyMce
+ * @see \OpenMage\ComposerPlugin\Test\Copy\Plugins\TinyMceTest
  */
 class TinyMce extends Copy\AbstractCopyPlugin implements Copy\CopyFromComposerInterface
 {

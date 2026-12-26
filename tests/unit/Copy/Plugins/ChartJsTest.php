@@ -30,18 +30,11 @@ final class ChartJsTest extends TestCase
         $this->subject = new Subject(null);
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\ChartJs::getUnpkgName()
-     */
     public function testGetUnpkgName(): void
     {
         self::assertSame('chart.js', $this->subject->getUnpkgName());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\ChartJs::getUnpkgVersion()
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\ChartJs::getComposerName()
-     */
     public function testGetUnpkgVersion(): void
     {
         try {
@@ -51,18 +44,12 @@ final class ChartJsTest extends TestCase
         }
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\ChartJs::getUnpkgSource()
-     */
     public function testGetUnpkgSource(): void
     {
         self::assertSame('dist', $this->subject->getUnpkgSource());
     }
 
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\ChartJs::getUnpkgFiles()
-     */
     public function testGetUnpkgFiles(): void
     {
         $result = [
@@ -74,33 +61,21 @@ final class ChartJsTest extends TestCase
         self::assertSame($result, $this->subject->getUnpkgFiles());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\ChartJs::getComposerName()
-     */
     public function testGetComposerName(): void
     {
         self::assertSame('nnnick/chartjs', $this->subject->getComposerName());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\ChartJs::getComposerSource()
-     */
     public function testGetComposerSource(): void
     {
         self::assertSame('dist', $this->subject->getComposerSource());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\ChartJs::getComposerFiles()
-     */
     public function testGetComposerFiles(): void
     {
         self::assertSame(['*.js', '*.map'], $this->subject->getComposerFiles());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\ChartJs::getCopyTarget()
-     */
     public function testGetCopyTarget(): void
     {
         self::assertSame('js/lib/chartjs', $this->subject->getCopyTarget());

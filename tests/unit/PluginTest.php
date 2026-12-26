@@ -17,21 +17,26 @@ declare(strict_types=1);
 
 namespace OpenMage\ComposerPlugin\Test;
 
+use OpenMage\ComposerPlugin\Copy\AbstractCopyPlugin;
+use OpenMage\ComposerPlugin\Copy\Plugins\ChartJs;
+use OpenMage\ComposerPlugin\Copy\Plugins\Flatpickr;
+use OpenMage\ComposerPlugin\Copy\Plugins\FlowJs;
+use OpenMage\ComposerPlugin\Copy\Plugins\JQuery;
+use OpenMage\ComposerPlugin\Copy\Plugins\TinyMce;
+use OpenMage\ComposerPlugin\Copy\Plugins\TinyMceLanguages;
 use OpenMage\ComposerPlugin\Plugin as Subject;
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 
 final class PluginTest extends TestCase
 {
-    public Subject $subject;
+    public static Subject $subject;
 
     protected function setUp(): void
     {
-        $this->subject = new Subject();
+        self::$subject = new Subject();
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Plugin::getSubscribedEvents()
-     */
     public function testGetSubscribedEvents(): void
     {
         $events = [
@@ -46,31 +51,11 @@ final class PluginTest extends TestCase
                 ],
             ],
         ];
-        self::assertSame($events, $this->subject->getSubscribedEvents());
+        self::assertSame($events, self::$subject::getSubscribedEvents());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\AbstractCopyPlugin::getComposerPackage()
-     * @covers \OpenMage\ComposerPlugin\Copy\AbstractCopyPlugin::getEvent()
-     * @covers \OpenMage\ComposerPlugin\Copy\AbstractCopyPlugin::getInstalledComposerPackage()
-     * @covers \OpenMage\ComposerPlugin\Copy\AbstractCopyPlugin::processComposerInstall()
-     * @covers \OpenMage\ComposerPlugin\Copy\AbstractCopyPlugin::processUnpkgInstall()
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\ChartJs::getComposerName()
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\Flatpickr::getUnpkgVersion()
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\FlowJs::getComposerName()
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\JQuery::getComposerName()
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\TinyMce::processComposerInstall()
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\TinyMceLanguages::getComposerName()
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\TinyMceLanguages::processComposerInstall()
-     * @covers \OpenMage\ComposerPlugin\Plugin::getClassName()
-     * @covers \OpenMage\ComposerPlugin\Plugin::getFilenames()
-     * @covers \OpenMage\ComposerPlugin\Plugin::getFullNamespace()
-     * @covers \OpenMage\ComposerPlugin\Plugin::getPlugins()
-     * @covers \OpenMage\ComposerPlugin\Plugin::getUnpkgPackagesFromConfig()
-     * @covers \OpenMage\ComposerPlugin\Plugin::processCopy()
-     */
     public function testProcessCopy(): void
     {
-        self::assertNull($this->subject->processCopy(null));
+        self::assertNull(self::$subject->processCopy(null));
     }
 }

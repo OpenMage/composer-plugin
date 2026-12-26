@@ -16,6 +16,7 @@ use OpenMage\ComposerPlugin\Copy;
 
 /**
  * Class TinyMceLanguages
+ * @see \OpenMage\ComposerPlugin\Test\Copy\Plugins\TinyMceLanguagesTest
  */
 class TinyMceLanguages extends Copy\AbstractCopyPlugin implements Copy\CopyFromComposerInterface
 {

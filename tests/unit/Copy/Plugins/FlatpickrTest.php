@@ -19,6 +19,7 @@ namespace OpenMage\ComposerPlugin\Test\Copy\Plugins;
 
 use OpenMage\ComposerPlugin\Copy\Plugins\Flatpickr as Subject;
 use OutOfBoundsException;
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 
 final class FlatpickrTest extends TestCase
@@ -30,17 +31,11 @@ final class FlatpickrTest extends TestCase
         $this->subject = new Subject(null);
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\Flatpickr::getUnpkgName()
-     */
     public function testGetUnpkgName(): void
     {
         self::assertSame('flatpickr', $this->subject->getUnpkgName());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\Flatpickr::getUnpkgVersion()
-     */
     public function testGetUnpkgVersion(): void
     {
         try {
@@ -50,17 +45,11 @@ final class FlatpickrTest extends TestCase
         }
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\Flatpickr::getUnpkgSource()
-     */
     public function testGetUnpkgSource(): void
     {
         self::assertSame('dist', $this->subject->getUnpkgSource());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\Flatpickr::getUnpkgFiles()
-     */
     public function testGetUnpkgFiles(): void
     {
         $result = [
@@ -70,9 +59,6 @@ final class FlatpickrTest extends TestCase
         self::assertSame($result, $this->subject->getUnpkgFiles());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Plugins\Flatpickr::getCopyTarget()
-     */
     public function testGetCopyTarget(): void
     {
         self::assertSame('js/lib/flatpickr', $this->subject->getCopyTarget());
