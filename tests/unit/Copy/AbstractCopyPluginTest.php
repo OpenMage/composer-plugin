@@ -18,6 +18,7 @@ declare(strict_types=1);
 namespace unit\Copy;
 
 use OpenMage\ComposerPlugin\Copy\AbstractCopyPlugin as Subject;
+use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 
@@ -30,9 +31,6 @@ final class AbstractCopyPluginTest extends TestCase
         $this->subject = $this->getMockForAbstractClass(Subject::class, [], '', false);
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\AbstractCopyPlugin::getFileSystem()
-     */
     public function testGetFileSystem(): void
     {
         self::assertInstanceOf(Filesystem::class, $this->subject->getFileSystem());

@@ -19,6 +19,7 @@ namespace OpenMage\ComposerPlugin\Test\Copy\Unpkg;
 
 use Generator;
 use OpenMage\ComposerPlugin\Copy\Unpkg\Config as Subject;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class ConfigTest extends TestCase
@@ -30,16 +31,13 @@ final class ConfigTest extends TestCase
         $this->subject = new Subject(null);
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::getValidatedConfig()
-     * @dataProvider provideGetValidatedConfig
-     */
+    #[DataProvider('provideGetValidatedConfig')]
     public function testGetValidatedConfig(?array $expectedResult, ?array $packageConfig): void
     {
         self::assertSame($expectedResult, $this->subject->getValidatedConfig($packageConfig));
     }
 
-    public function provideGetValidatedConfig(): Generator
+    public static function provideGetValidatedConfig(): Generator
     {
         yield 'invalid' => [
             null,
@@ -144,10 +142,6 @@ final class ConfigTest extends TestCase
         ];
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::getUnpkgName()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgName()
-     */
     public function testUnpkgName(): void
     {
         $source = '';
@@ -155,10 +149,6 @@ final class ConfigTest extends TestCase
         self::assertSame($source, $this->subject->getUnpkgName());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::getUnpkgVersion()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgVersion()
-     */
     public function testUnpkgVersion(): void
     {
         $source = '';
@@ -166,10 +156,6 @@ final class ConfigTest extends TestCase
         self::assertSame($source, $this->subject->getUnpkgVersion());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::getUnpkgSource()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgSource()
-     */
     public function testUnpkgSource(): void
     {
         $source = '';
@@ -177,10 +163,6 @@ final class ConfigTest extends TestCase
         self::assertSame($source, $this->subject->getUnpkgSource());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::getCopyTarget()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setCopyTarget()
-     */
     public function testCopyTarget(): void
     {
         $target = '';
@@ -188,10 +170,6 @@ final class ConfigTest extends TestCase
         self::assertSame($target, $this->subject->getCopyTarget());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::getUnpkgFiles()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgFiles()
-     */
     public function testUnpkgFiles(): void
     {
         $files = [];

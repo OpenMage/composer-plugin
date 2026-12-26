@@ -16,6 +16,7 @@ use OpenMage\ComposerPlugin\Copy;
 
 /**
  * Class JQuery
+ * @see \OpenMage\ComposerPlugin\Test\Copy\Plugins\ChartJsTest
  */
 class ChartJs extends Copy\AbstractCopyPlugin implements Copy\CopyFromComposerInterface, Copy\CopyFromUnpkgInterface
 {

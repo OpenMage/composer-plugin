@@ -16,6 +16,7 @@ use OpenMage\ComposerPlugin\Copy;
 
 /**
  * Class Generic
+ * @see \OpenMage\ComposerPlugin\Test\Copy\Unpkg\GenericTest
  */
 class Generic extends Copy\AbstractCopyPlugin implements Copy\CopyFromUnpkgInterface
 {

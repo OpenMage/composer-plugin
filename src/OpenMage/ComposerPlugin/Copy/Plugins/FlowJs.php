@@ -15,6 +15,7 @@ use OpenMage\ComposerPlugin\Copy;
 
 /**
  * Class FlowJs
+ * @see \OpenMage\ComposerPlugin\Test\Copy\Plugins\FlowJsTest
  */
 class FlowJs extends Copy\AbstractCopyPlugin implements Copy\CopyFromComposerInterface
 {

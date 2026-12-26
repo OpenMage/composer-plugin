@@ -16,6 +16,7 @@ use OpenMage\ComposerPlugin\Copy;
 
 /**
  * Class Flatpickr
+ * @see \OpenMage\ComposerPlugin\Test\Copy\Plugins\FlatpickrTest
  */
 class Flatpickr extends Copy\AbstractCopyPlugin implements Copy\CopyFromUnpkgInterface
 {

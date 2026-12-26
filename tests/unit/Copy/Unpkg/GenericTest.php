@@ -38,77 +38,26 @@ final class GenericTest extends TestCase
         $this->subject = new Subject(null, $config);
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::getUnpkgName()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setCopyTarget()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgFiles()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgName()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgSource()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgVersion()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Generic::__construct()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Generic::getUnpkgName()
-     */
     public function testGetUnpkgName(): void
     {
         self::assertSame('name', $this->subject->getUnpkgName());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::getUnpkgVersion()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setCopyTarget()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgFiles()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgFiles()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgName()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgSource()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgVersion()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Generic::__construct()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Generic::getUnpkgVersion()
-     */
     public function testGetUnpkgVersion(): void
     {
         self::assertSame('version', $this->subject->getUnpkgVersion());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::getUnpkgSource()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setCopyTarget()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgFiles()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgName()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgSource()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgVersion()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Generic::__construct()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Generic::getUnpkgSource()
-     */
     public function testGetUnpkgSource(): void
     {
         self::assertSame('source', $this->subject->getUnpkgSource());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::getUnpkgFiles()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setCopyTarget()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgFiles()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgName()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgSource()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgVersion()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Generic::__construct()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Generic::getUnpkgFiles()
-     */
     public function testGetUnpkgFiles(): void
     {
         self::assertSame([], $this->subject->getUnpkgFiles());
     }
 
-    /**
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::getCopyTarget()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setCopyTarget()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgFiles()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgName()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgSource()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Config::setUnpkgVersion()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Generic::__construct()
-     * @covers \OpenMage\ComposerPlugin\Copy\Unpkg\Generic::getCopyTarget()
-     */
     public function testGetCopyTarget(): void
     {
         self::assertSame('target', $this->subject->getCopyTarget());

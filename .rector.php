@@ -4,17 +4,22 @@ declare(strict_types=1);
 
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
 use Rector\Config\RectorConfig;
+use Rector\Exception\Configuration\InvalidConfigurationException;
 use Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitThisCallRector;
+use Rector\PHPUnit\Set\PHPUnitSetList;
 
 try {
     return RectorConfig::configure()
         ->withFileExtensions(['php'])
         ->withCache(
-            cacheDirectory: '.rector.result.cache',
+            cacheDirectory: '.cache/.rector.cache',
             cacheClass: FileCacheStorage::class,
         )
+        ->withSets([
+            PHPUnitSetList::COMPOSER_BASED,
+        ])
         ->withPhpSets(
-            php81: true,
+            php82: true,
         )
         ->withPaths([
             __DIR__,
@@ -30,10 +35,7 @@ try {
             codingStyle: true,
             typeDeclarations: true,
             privatization: true,
-            naming: true,
-            instanceOf: true,
-            earlyReturn: true,
-            strictBooleans: false,
+            naming: false,
             carbon: true,
             rectorPreset: true,
             phpunitCodeQuality: true,
