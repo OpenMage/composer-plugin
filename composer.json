@@ -32,7 +32,7 @@
 		"phpstan/phpstan-symfony": "^2.0",
 		"phpstan/phpstan-phpunit": "^2.0",
 		"phpunit/phpunit": "^11.5",
-		"phpmd/phpmd": "^2.15",
+		"phpmd/phpmd": "^3.0",
 		"friendsofphp/php-cs-fixer": "^3.67",
 		"rector/rector": "^2.1.2"
 	},
